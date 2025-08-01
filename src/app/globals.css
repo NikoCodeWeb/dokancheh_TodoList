@@ -1,0 +1,135 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+.login-mdl{
+  background-color: #f3f3f3;
+  z-index: 10;
+position: absolute;
+width: 40%;
+height: 70%;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+border: 2px solid #dddddd ;
+border-radius: 0.5rem;
+}
+button{
+  border: none;
+  background-color: transparent;
+}
+.p{
+  margin-bottom: 3rem;
+}
+.div-login{
+
+  height: 100%;
+  display: flex;
+ justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+}
+.close{
+
+  font-size: 1.5rem;
+  right: 90%;
+  position: absolute;
+}
+.rtl{
+  position: relative;
+  direction: rtl;
+  text-align: right;
+}
+.header{
+  display: flex;
+  justify-content:space-between;
+  align-items: center; 
+
+}
+.h{
+  font-size: 2rem;
+  color:rgb(61, 103, 255);
+}
+.user{
+transition: color 0.5s ease-in-out;
+}
+.user:hover{
+  color: rgb(61, 103, 255);
+  cursor: pointer;
+}
+.add{
+  background-color: white;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgb(61, 103, 255);
+  border-radius: 0.5rem;
+ transition: all 0.5s ease-in-out;
+}
+.add:hover{
+  background-color: rgb(61, 103, 255);
+  color: white;
+}
+h1 {
+  text-align: center;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  padding: 10px;
+  border: 1px solid #ccc;
+  margin: 5px;
+  cursor: pointer;
+}
+
+li:hover {
+  background-color: #f0f0f0;
+}
+
+div {
+  margin-top: 20px;
+}
+.todo-list li {
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.todo-list li:hover {
+  background-color: #f8f9fa;
+}
+
+.todo-selected {
+  background-color: #e9ecef;
+}
+
+.todo-details {
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.todo-title {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+.new-todo{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.li-todo{
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center;
+}
+.c{
+  transition: color 0.5s ease-in-out;
+}
+.c:hover{
+  color: red;
+}
