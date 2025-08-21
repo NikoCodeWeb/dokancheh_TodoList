@@ -1,64 +1,95 @@
-'use client'
+"use client";
 import { useEffect, useState } from "react";
 import { GoTrash } from "react-icons/go";
 import { FaUser } from "react-icons/fa";
-import { IoMdClose } from "react-icons/io";
+import Login from "./components/login/page";
 
 export default function Home() {
   const [todos, setTodos] = useState([
-    { id: 1, title: 'ساخت لندینگ پیج دوکانچه', description: 'کامل کردن هدر سایت و قسمت اول' },
-    { id: 2, title: 'ساخت سایت فروشگاه ساز', description: 'با توجه به قالب انتخابی آن را تکمیل کرده.' },
-    { id: 3, title: ' ساخت حساب ورودکاربر', description: 'صفحه فرانت آن و اتصال api' }
-  ])
+    {
+      id: 1,
+      title: "ساخت لندینگ پیج دوکانچه",
+      description: "کامل کردن هدر سایت و قسمت اول",
+    },
+    {
+      id: 2,
+      title: "ساخت سایت فروشگاه ساز",
+      description: "با توجه به قالب انتخابی آن را تکمیل کرده.",
+    },
+    {
+      id: 3,
+      title: " ساخت حساب ورودکاربر",
+      description: "صفحه فرانت آن و اتصال api",
+    },
+  ]);
+  useEffect(() =>{
+    fetch('http://localhost:8000/api/todos/')
+    .then(response => response.json())
+    .then(data => setTodos(data));
 
-  const [selectedTodo, setSelectedTodo] = useState(null)
-  const [newTitle, setNewTitle] = useState("")
-  const [newDescription, setNewDescription] = useState("")
+  },[]);
+
  
 
+  const [selectedTodo, setSelectedTodo] = useState(null);
+  const [newTitle, setNewTitle] = useState("");
+  const [newDescription, setNewDescription] = useState("");
+  const [showLogin, setShowLogin] = useState(false);
 
   const handleTodoClick = (todo) => {
-    setSelectedTodo(todo)
-  }
+    setSelectedTodo(todo);
+  };
 
-  const addTodo = () => {
-    if (!newTitle.trim()) return
+  const addTodo = async () => {
+    const response = await fetch('http://localhost:8000/todos/', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      title: 'کار جدید',
+      completed: false
+    }),
+  });
+  const newTodo = await response.json();
+  console.log('اضافه شد:', newTodo);
+    if (!newTitle.trim()) return;
     const newItem = {
       id: todos.length + 1,
       title: newTitle,
       description: newDescription,
-    }
-    setTodos([...todos, newItem])
-    setNewTitle("")
-    setNewDescription("")
-
-  }
+    };
+    setTodos([...todos, newItem]);
+    setNewTitle("");
+    setNewDescription("");
+  };
 
   const handleDeleteTodo = (id) => {
-    setTodos(todos.filter(todo => todo.id !== id))
+    setTodos(todos.filter((todo) => todo.id !== id));
     if (selectedTodo?.id === id) {
-      setSelectedTodo(null)
+      setSelectedTodo(null);
     }
-  }
+  };
+
+  const showModalClickHandler = (showLogin) => {
+    if(!showLogin){
+      setShowLogin(true)
+    }
+  };
+
   return (
-    
     <div className="container rtl py-5">
-      <div className="login-mdl">
-       <button className="close"> <IoMdClose /> </button>
-       
-       <form className="div-login">
-        <p className="p">ورود</p>
-          <label htmlFor="username">نام کاربری</label>
-          <input type="text" id="username"/>
-          <label htmlFor="password">پسورد</label>
-          <input type="password" id="password"/>
-        </form>
-        
-       
+      <Login showLogin={showLogin} setShowLogin={setShowLogin}/>
+
+      <div className="header">
+        <p className="h">لیست کارها</p>
+        <button
+          onClick={ () => showModalClickHandler(showLogin) }
+          className="user fs-3 align-self-center"
+        >
+          <FaUser />
+        </button>
       </div>
-      <div className="header"><p className="h">لیست کارها</p>
-      <button className="user fs-3 align-self-center"><FaUser/></button>
-</div>
 
       <div className="row">
         <div className="col-md-5">
@@ -66,11 +97,18 @@ export default function Home() {
             {todos.map((todo) => (
               <li
                 key={todo.id}
-                className={`li-todo list-group-item ${selectedTodo?.id === todo.id ? "todo-selected" : ""}`}
+                className={`li-todo list-group-item ${
+                  selectedTodo?.id === todo.id ? "todo-selected" : ""
+                }`}
                 onClick={() => handleTodoClick(todo)}
               >
                 <p>{todo.title}</p>
-                <p className="c"><GoTrash className="Trash" onClick={() => handleDeleteTodo(selectedTodo?.id)} /></p>
+                <p className="c">
+                  <GoTrash
+                    className="Trash"
+                    onClick={() => handleDeleteTodo(selectedTodo?.id)}
+                  />
+                </p>
               </li>
             ))}
           </ul>
@@ -91,7 +129,9 @@ export default function Home() {
               value={newDescription}
               onChange={(e) => setNewDescription(e.target.value)}
             />
-            <button className=" add" onClick={addTodo}>اضافه</button>
+            <button className=" add" onClick={addTodo}>
+              اضافه
+            </button>
           </div>
         </div>
 
@@ -106,6 +146,6 @@ export default function Home() {
           )}
         </div>
       </div>
-    </div >
-  )
+    </div>
+  );
 }
