@@ -1,72 +1,85 @@
+@font-face {
+  font-family: Vazir-farsi-digits;
+  src: url("../../public/fonts/vazir/Farsi-Digits-Without-Latin/Vazir-Medium-FD-WOL.eot");
+  src: url("../../public/fonts/vazir/Farsi-Digits-Without-Latin/Vazir-Medium-FD-WOL.eot?#iefix")
+      format("embedded-opentype"),
+    /* IE6-8 */
+      url("../../public/fonts/vazir/Farsi-Digits-Without-Latin/Vazir-Medium-FD-WOL.woff2")
+      format("woff2"),
+    /* FF39+,Chrome36+, Opera24+*/
+      url("../../public/fonts/vazir/Farsi-Digits-Without-Latin/Vazir-Medium-FD-WOL.woff")
+      format("woff"),
+    /* FF3.6+, IE9, Chrome6+, Saf5.1+*/
+      url("../../public/fonts/vazir/Farsi-Digits-Without-Latin/Vazir-Medium-FD-WOL.ttf")
+      format("truetype");
+}
+
 body {
-  font-family: Arial, sans-serif;
+  font-family: Vazir-farsi-digits !important;
   margin: 20px;
 }
-.login-mdl{
+.login-mdl {
   background-color: #f3f3f3;
   z-index: 10;
-position: absolute;
-width: 40%;
-height: 70%;
-top: 50%;
-left: 50%;
-transform: translate(-50%, -50%);
-border: 2px solid #dddddd ;
-border-radius: 0.5rem;
+  position: absolute;
+  width: 40%;
+  height: 70%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid #dddddd;
+  border-radius: 0.5rem;
 }
-button{
+button {
   border: none;
   background-color: transparent;
 }
-.p{
+.p {
   margin-bottom: 3rem;
+  font-size: 1.5rem;
 }
-.div-login{
-
+.div-login {
   height: 100%;
   display: flex;
- justify-content: center;
+  justify-content: center;
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-
 }
-.close{
-
+.close {
   font-size: 1.5rem;
   right: 90%;
   position: absolute;
 }
-.rtl{
+.rtl {
   position: relative;
   direction: rtl;
   text-align: right;
 }
-.header{
+.header {
   display: flex;
-  justify-content:space-between;
-  align-items: center; 
-
+  justify-content: space-between;
+  align-items: center;
 }
-.h{
+.h {
   font-size: 2rem;
-  color:rgb(61, 103, 255);
+  color: rgb(61, 103, 255);
 }
-.user{
-transition: color 0.5s ease-in-out;
+.user {
+  transition: color 0.5s ease-in-out;
 }
-.user:hover{
+.user:hover {
   color: rgb(61, 103, 255);
   cursor: pointer;
 }
-.add{
+.add {
   background-color: white;
   padding: 0.5rem 1rem;
   border: 1px solid rgb(61, 103, 255);
   border-radius: 0.5rem;
- transition: all 0.5s ease-in-out;
+  transition: all 0.5s ease-in-out;
 }
-.add:hover{
+.add:hover {
   background-color: rgb(61, 103, 255);
   color: white;
 }
@@ -117,19 +130,25 @@ div {
   font-weight: bold;
   font-size: 1.2rem;
 }
-.new-todo{
+.new-todo {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
-.li-todo{
+.li-todo {
   display: flex !important;
   justify-content: space-between !important;
   align-items: center;
 }
-.c{
+.c {
   transition: color 0.5s ease-in-out;
 }
-.c:hover{
+.c:hover {
   color: red;
+}
+.hide-modal {
+  display: none;
+}
+.show-modal{
+  display: inline;
 }

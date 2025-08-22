@@ -3,88 +3,84 @@ import { useEffect, useState } from "react";
 import { GoTrash } from "react-icons/go";
 import { FaUser } from "react-icons/fa";
 import Login from "./components/login/page";
+import axios from "axios";
 
 export default function Home() {
-  const [todos, setTodos] = useState([
-    {
-      id: 1,
-      title: "ساخت لندینگ پیج دوکانچه",
-      description: "کامل کردن هدر سایت و قسمت اول",
-    },
-    {
-      id: 2,
-      title: "ساخت سایت فروشگاه ساز",
-      description: "با توجه به قالب انتخابی آن را تکمیل کرده.",
-    },
-    {
-      id: 3,
-      title: " ساخت حساب ورودکاربر",
-      description: "صفحه فرانت آن و اتصال api",
-    },
-  ]);
-  useEffect(() =>{
-    fetch('http://localhost:8000/api/todos/')
-    .then(response => response.json())
-    .then(data => setTodos(data));
-
-  },[]);
-
- 
+  const [todos, setTodos] = useState([]);
 
   const [selectedTodo, setSelectedTodo] = useState(null);
   const [newTitle, setNewTitle] = useState("");
   const [newDescription, setNewDescription] = useState("");
   const [showLogin, setShowLogin] = useState(false);
 
+  useEffect(() => {
+    axios
+      .get("http://127.0.0.1:8000/todos/")
+      .then((res) => {
+        setTodos(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }, []);
+
   const handleTodoClick = (todo) => {
     setSelectedTodo(todo);
   };
 
-  const addTodo = async () => {
-    const response = await fetch('http://localhost:8000/todos/', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      title: 'کار جدید',
-      completed: false
-    }),
-  });
-  const newTodo = await response.json();
-  console.log('اضافه شد:', newTodo);
+  const postTodoHandler = (newTodo) => {
+    axios
+      .post("http://127.0.0.1:8000/todos/", newTodo)
+      .then((res) => {
+        setTodos((prevTodo) => [...prevTodo, res.data]);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  const addTodo = () => {
     if (!newTitle.trim()) return;
     const newItem = {
-      id: todos.length + 1,
       title: newTitle,
-      description: newDescription,
+      content: newDescription,
+      priority: 1,
+      is_done: false,
+      user: 1,
     };
-    setTodos([...todos, newItem]);
+    postTodoHandler(newItem);
     setNewTitle("");
     setNewDescription("");
   };
 
   const handleDeleteTodo = (id) => {
-    setTodos(todos.filter((todo) => todo.id !== id));
-    if (selectedTodo?.id === id) {
-      setSelectedTodo(null);
-    }
+    axios
+      .delete(`http://127.0.0.1:8000/todos/${id}`)
+      .then((res) => {
+        setTodos((prevTodo) => prevTodo.filter((todo) => todo.id !== id));
+        if (selectedTodo?.id === id) {
+          setSelectedTodo(null);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   };
 
   const showModalClickHandler = (showLogin) => {
-    if(!showLogin){
-      setShowLogin(true)
+    if (!showLogin) {
+      setShowLogin(true);
     }
   };
 
   return (
     <div className="container rtl py-5">
-      <Login showLogin={showLogin} setShowLogin={setShowLogin}/>
+      <Login showLogin={showLogin} setShowLogin={setShowLogin} />
 
       <div className="header">
         <p className="h">لیست کارها</p>
         <button
-          onClick={ () => showModalClickHandler(showLogin) }
+          onClick={() => showModalClickHandler(showLogin)}
           className="user fs-3 align-self-center"
         >
           <FaUser />
@@ -106,7 +102,10 @@ export default function Home() {
                 <p className="c">
                   <GoTrash
                     className="Trash"
-                    onClick={() => handleDeleteTodo(selectedTodo?.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDeleteTodo(todo.id);
+                    }}
                   />
                 </p>
               </li>
@@ -139,7 +138,7 @@ export default function Home() {
           {selectedTodo ? (
             <div className="todo-details shadow-sm">
               <h2 className="todo-title mb-3">{selectedTodo.title}</h2>
-              <p>{selectedTodo.description}</p>
+              <p>{selectedTodo.content}</p>
             </div>
           ) : (
             <div className="alert alert-info">کار مورد نظر را انتخاب کنید.</div>
